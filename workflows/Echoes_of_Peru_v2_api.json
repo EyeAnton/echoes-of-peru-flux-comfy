@@ -1,0 +1,5983 @@
+{
+  "1306": {
+    "inputs": {},
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "1312": {
+    "inputs": {
+      "images": [
+        "2605",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "1363": {
+    "inputs": {
+      "images": [
+        "2602",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "1380": {
+    "inputs": {
+      "Opening_tag": "<style>",
+      "Closing_tag": "</style>",
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "1560": {
+    "inputs": {
+      "text": "A semi-realistic digital painting style blending modern mystery with a touch of romance and suspense. The visuals are rich and atmospheric. Characters are detailed with expressive faces and dynamic poses, their clothing and forms rendered with evocative precision. \nA cinematic poster for an interactive novel.  The two main characters, a man and a woman, are positioned dynamically, doing something together. Cinematic poster pose."
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Title_prompt"
+    }
+  },
+  "1561": {
+    "inputs": {
+      "text": "detailed background semi-realistic detailed illustration, rich detailed style adventure game."
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "bg_prompt"
+    }
+  },
+  "1998": {
+    "inputs": {
+      "width": 1280,
+      "height": 1280,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "1999": {
+    "inputs": {
+      "noise": [
+        "2019",
+        0
+      ],
+      "guider": [
+        "2004",
+        0
+      ],
+      "sampler": [
+        "2001",
+        0
+      ],
+      "sigmas": [
+        "2000",
+        0
+      ],
+      "latent_image": [
+        "1998",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "2000": {
+    "inputs": {
+      "scheduler": "beta",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "2009",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "2001": {
+    "inputs": {
+      "sampler_name": "deis"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "2002": {
+    "inputs": {
+      "guidance": 4.2,
+      "conditioning": [
+        "2005",
+        0
+      ]
+    },
+    "class_type": "FluxGuidance",
+    "_meta": {
+      "title": "FluxGuidance"
+    }
+  },
+  "2003": {
+    "inputs": {
+      "unet_name": "flux1-dev-fp8.safetensors",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "2004": {
+    "inputs": {
+      "model": [
+        "2009",
+        0
+      ],
+      "conditioning": [
+        "2002",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "2005": {
+    "inputs": {
+      "strength": 0.66,
+      "start_percent": 0,
+      "end_percent": 0.4,
+      "positive": [
+        "2065",
+        0
+      ],
+      "negative": [
+        "2006",
+        0
+      ],
+      "control_net": [
+        "2010",
+        0
+      ],
+      "image": [
+        "3966",
+        0
+      ]
+    },
+    "class_type": "ControlNetApplySD3",
+    "_meta": {
+      "title": "Apply Controlnet with VAE"
+    }
+  },
+  "2006": {
+    "inputs": {
+      "text": ""
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "2009": {
+    "inputs": {
+      "max_shift": 1.15,
+      "base_shift": 0.5,
+      "width": 1280,
+      "height": 1280
+    },
+    "class_type": "ModelSamplingFlux",
+    "_meta": {
+      "title": "ModelSamplingFlux"
+    }
+  },
+  "2010": {
+    "inputs": {
+      "control_net_name": "FLUX.1-dev-ControlNet-Union-Pro-2.0-Shakker-Labs.safetensors"
+    },
+    "class_type": "ControlNetLoader",
+    "_meta": {
+      "title": "Load ControlNet Model"
+    }
+  },
+  "2011": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "2014": {
+    "inputs": {
+      "samples": [
+        "1999",
+        1
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "2016": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "2014",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "2019": {
+    "inputs": {
+      "noise_seed": 671983948663902
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "2038": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp8_e4m3fn.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "2061": {
+    "inputs": {
+      "erode_dilate": -1,
+      "fill_holes": 0,
+      "remove_isolated_pixels": 0,
+      "smooth": 0,
+      "blur": 1,
+      "mask": [
+        "2605",
+        1
+      ]
+    },
+    "class_type": "MaskFix+",
+    "_meta": {
+      "title": "🔧 Mask Fix"
+    }
+  },
+  "2065": {
+    "inputs": {
+      "text": [
+        "2066",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "2066": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2160",
+        0
+      ],
+      "text_b": [
+        "2082",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "2080": {
+    "inputs": {
+      "filename_prefix": "characters/character_01_base",
+      "images": [
+        "2605",
+        0
+      ],
+      "mask": [
+        "2061",
+        0
+      ]
+    },
+    "class_type": "SaveImageWithAlpha",
+    "_meta": {
+      "title": "Save Image With Alpha"
+    }
+  },
+  "2082": {
+    "inputs": {
+      "Opening_tag": "<character_01_a>",
+      "Closing_tag": "</character_01_a>",
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "2099": {
+    "inputs": {
+      "text": [
+        "2066",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "2116": {
+    "inputs": {
+      "width": 1280,
+      "height": 1280,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "2117": {
+    "inputs": {
+      "noise_seed": 671983948663902
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "2118": {
+    "inputs": {
+      "sampler_name": "deis"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "2119": {
+    "inputs": {
+      "max_shift": 1.15,
+      "base_shift": 0.5,
+      "width": 1280,
+      "height": 1280
+    },
+    "class_type": "ModelSamplingFlux",
+    "_meta": {
+      "title": "ModelSamplingFlux"
+    }
+  },
+  "2121": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "2128",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "2124": {
+    "inputs": {
+      "erode_dilate": -1,
+      "fill_holes": 0,
+      "remove_isolated_pixels": 0,
+      "smooth": 0,
+      "blur": 1,
+      "mask": [
+        "2602",
+        1
+      ]
+    },
+    "class_type": "MaskFix+",
+    "_meta": {
+      "title": "🔧 Mask Fix"
+    }
+  },
+  "2125": {
+    "inputs": {
+      "guidance": 4.2,
+      "conditioning": [
+        "2136",
+        0
+      ]
+    },
+    "class_type": "FluxGuidance",
+    "_meta": {
+      "title": "FluxGuidance"
+    }
+  },
+  "2126": {
+    "inputs": {
+      "model": [
+        "2119",
+        0
+      ],
+      "conditioning": [
+        "2125",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "2127": {
+    "inputs": {
+      "noise": [
+        "2117",
+        0
+      ],
+      "guider": [
+        "2126",
+        0
+      ],
+      "sampler": [
+        "2118",
+        0
+      ],
+      "sigmas": [
+        "2143",
+        0
+      ],
+      "latent_image": [
+        "2738",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "2128": {
+    "inputs": {
+      "samples": [
+        "2127",
+        1
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "2135": {
+    "inputs": {
+      "text": ""
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "2136": {
+    "inputs": {
+      "strength": 0.66,
+      "start_percent": 0,
+      "end_percent": 0.4,
+      "positive": [
+        "2137",
+        0
+      ],
+      "negative": [
+        "2135",
+        0
+      ],
+      "control_net": [
+        "2144",
+        0
+      ],
+      "image": [
+        "3965",
+        0
+      ]
+    },
+    "class_type": "ControlNetApplySD3",
+    "_meta": {
+      "title": "Apply Controlnet with VAE"
+    }
+  },
+  "2137": {
+    "inputs": {
+      "text": [
+        "2156",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "2141": {
+    "inputs": {
+      "filename_prefix": "characters/character_02_base",
+      "images": [
+        "2602",
+        0
+      ],
+      "mask": [
+        "2124",
+        0
+      ]
+    },
+    "class_type": "SaveImageWithAlpha",
+    "_meta": {
+      "title": "Save Image With Alpha"
+    }
+  },
+  "2143": {
+    "inputs": {
+      "scheduler": "beta",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "2119",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "2144": {
+    "inputs": {
+      "control_net_name": "FLUX.1-dev-ControlNet-Union-Pro-2.0-Shakker-Labs.safetensors"
+    },
+    "class_type": "ControlNetLoader",
+    "_meta": {
+      "title": "Load ControlNet Model"
+    }
+  },
+  "2155": {
+    "inputs": {
+      "text": [
+        "2156",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "2156": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2160",
+        0
+      ],
+      "text_b": [
+        "2159",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "2159": {
+    "inputs": {
+      "Opening_tag": "<character_02_a>",
+      "Closing_tag": "</character_02_a>",
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "2160": {
+    "inputs": {
+      "text": "A semi-realistic detailed style blending modern mystery with a touch of romance and suspense. The visuals are rich and atmospheric. Characters are detailed with expressive faces and dynamic poses, their clothing and forms rendered with evocative precision. \n\n"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "character_prompt"
+    }
+  },
+  "2164": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "2165": {
+    "inputs": {
+      "conditioning": [
+        "2194",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "2166": {
+    "inputs": {
+      "style_model_name": "flux1-redux-dev.safetensors"
+    },
+    "class_type": "StyleModelLoader",
+    "_meta": {
+      "title": "Load Style Model"
+    }
+  },
+  "2167": {
+    "inputs": {
+      "clip_name": "sigclip_vision_patch14_384.safetensors"
+    },
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "Load CLIP Vision"
+    }
+  },
+  "2168": {
+    "inputs": {
+      "mask": [
+        "2218",
+        0
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "Invert Mask"
+    }
+  },
+  "2169": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "2170": {
+    "inputs": {
+      "mask": [
+        "2216",
+        0
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "Invert Mask"
+    }
+  },
+  "2172": {
+    "inputs": {
+      "images": [
+        "2178",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "2173": {
+    "inputs": {
+      "filename_prefix": "story/title_b",
+      "images": [
+        "2178",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "2176": {
+    "inputs": {
+      "downsampling_factor": 2,
+      "downsampling_function": "area",
+      "mode": "keep aspect ratio",
+      "weight": 1,
+      "autocrop_margin": 0.1,
+      "conditioning": [
+        "2194",
+        0
+      ],
+      "style_model": [
+        "2166",
+        0
+      ],
+      "clip_vision": [
+        "2167",
+        0
+      ],
+      "image": [
+        "2215",
+        0
+      ],
+      "mask": [
+        "2170",
+        0
+      ]
+    },
+    "class_type": "ReduxAdvanced",
+    "_meta": {
+      "title": "ReduxAdvanced"
+    }
+  },
+  "2177": {
+    "inputs": {
+      "downsampling_factor": 2,
+      "downsampling_function": "area",
+      "mode": "keep aspect ratio",
+      "weight": 1,
+      "autocrop_margin": 0.1,
+      "conditioning": [
+        "2176",
+        0
+      ],
+      "style_model": [
+        "2166",
+        0
+      ],
+      "clip_vision": [
+        "2167",
+        0
+      ],
+      "image": [
+        "2217",
+        0
+      ],
+      "mask": [
+        "2168",
+        0
+      ]
+    },
+    "class_type": "ReduxAdvanced",
+    "_meta": {
+      "title": "ReduxAdvanced"
+    }
+  },
+  "2178": {
+    "inputs": {
+      "samples": [
+        "2203",
+        0
+      ],
+      "vae": [
+        "2169",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "2183": {
+    "inputs": {
+      "text_input": "",
+      "task": "more_detailed_caption",
+      "fill_mask": true,
+      "keep_model_loaded": false,
+      "max_new_tokens": 1024,
+      "num_beams": 5,
+      "do_sample": true,
+      "output_mask_select": "",
+      "seed": 384042513682010,
+      "image": [
+        "2215",
+        0
+      ],
+      "florence2_model": [
+        "2197",
+        0
+      ]
+    },
+    "class_type": "Florence2Run",
+    "_meta": {
+      "title": "Florence2Run"
+    }
+  },
+  "2184": {
+    "inputs": {
+      "downsampling_factor": 2,
+      "downsampling_function": "area",
+      "mode": "keep aspect ratio",
+      "weight": 1,
+      "autocrop_margin": 0.1,
+      "conditioning": [
+        "2177",
+        0
+      ],
+      "style_model": [
+        "2166",
+        0
+      ],
+      "clip_vision": [
+        "2167",
+        0
+      ],
+      "image": [
+        "2799",
+        0
+      ]
+    },
+    "class_type": "ReduxAdvanced",
+    "_meta": {
+      "title": "ReduxAdvanced"
+    }
+  },
+  "2193": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "2194": {
+    "inputs": {
+      "text": [
+        "1560",
+        0
+      ],
+      "clip": [
+        "2603",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "2195": {
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5xxl_fp8_e4m3fn.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "2196": {
+    "inputs": {
+      "text_input": "",
+      "task": "more_detailed_caption",
+      "fill_mask": true,
+      "keep_model_loaded": false,
+      "max_new_tokens": 1024,
+      "num_beams": 5,
+      "do_sample": true,
+      "output_mask_select": "",
+      "seed": 384042513682010,
+      "image": [
+        "2217",
+        0
+      ],
+      "florence2_model": [
+        "2197",
+        0
+      ]
+    },
+    "class_type": "Florence2Run",
+    "_meta": {
+      "title": "Florence2Run"
+    }
+  },
+  "2197": {
+    "inputs": {
+      "model": "microsoft/Florence-2-base",
+      "precision": "fp16",
+      "attention": "sdpa",
+      "convert_to_safetensors": false
+    },
+    "class_type": "DownloadAndLoadFlorence2Model",
+    "_meta": {
+      "title": "DownloadAndLoadFlorence2Model"
+    }
+  },
+  "2200": {
+    "inputs": {
+      "text_input": "",
+      "task": "more_detailed_caption",
+      "fill_mask": true,
+      "keep_model_loaded": false,
+      "max_new_tokens": 1024,
+      "num_beams": 5,
+      "do_sample": true,
+      "output_mask_select": "",
+      "seed": 384042513682010,
+      "image": [
+        "2219",
+        0
+      ],
+      "florence2_model": [
+        "2197",
+        0
+      ]
+    },
+    "class_type": "Florence2Run",
+    "_meta": {
+      "title": "Florence2Run"
+    }
+  },
+  "2203": {
+    "inputs": {
+      "seed": 1014,
+      "steps": 35,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "2193",
+        0
+      ],
+      "positive": [
+        "2184",
+        0
+      ],
+      "negative": [
+        "2165",
+        0
+      ],
+      "latent_image": [
+        "2164",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "2215": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "upscale_method": "nearest-exact",
+      "keep_proportion": false,
+      "divisible_by": 2,
+      "crop": 0,
+      "image": [
+        "2014",
+        0
+      ]
+    },
+    "class_type": "ImageResizeKJ",
+    "_meta": {
+      "title": "Resize Image (deprecated)"
+    }
+  },
+  "2216": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "keep_proportions": false,
+      "upscale_method": "nearest-exact",
+      "crop": "disabled",
+      "mask": [
+        "2061",
+        0
+      ]
+    },
+    "class_type": "ResizeMask",
+    "_meta": {
+      "title": "Resize Mask"
+    }
+  },
+  "2217": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "upscale_method": "nearest-exact",
+      "keep_proportion": false,
+      "divisible_by": 2,
+      "crop": 0,
+      "image": [
+        "2128",
+        0
+      ]
+    },
+    "class_type": "ImageResizeKJ",
+    "_meta": {
+      "title": "Resize Image (deprecated)"
+    }
+  },
+  "2218": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "keep_proportions": false,
+      "upscale_method": "nearest-exact",
+      "crop": "disabled",
+      "mask": [
+        "2602",
+        1
+      ]
+    },
+    "class_type": "ResizeMask",
+    "_meta": {
+      "title": "Resize Mask"
+    }
+  },
+  "2219": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "upscale_method": "nearest-exact",
+      "keep_proportion": false,
+      "divisible_by": 2,
+      "crop": 0,
+      "image": [
+        "2800",
+        0
+      ]
+    },
+    "class_type": "ImageResizeKJ",
+    "_meta": {
+      "title": "Resize Image (deprecated)"
+    }
+  },
+  "2220": {
+    "inputs": {
+      "text": "detailed background semi-realistic detailed illustration, rich detailed style adventure game."
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "bg_style"
+    }
+  },
+  "2531": {
+    "inputs": {},
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "2595": {
+    "inputs": {},
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "2601": {
+    "inputs": {
+      "text": "{\n\"style\": \"<style>Photorealistic style with a cinematic adventure aesthetic, blending ancient Andean mysticism with rugged exploration realism. Emphasize rich textures—weathered stone carvings, moss-covered ruins, leather and canvas gear, golden light emanating from within ancient structures. Lighting should shift dramatically: soft, diffused mountain sunlight filtering through mist for outdoor scenes; warm, golden glows from bioluminescent moss and ancient mechanisms for underground chambers; cool, ethereal light from crystal formations and carved symbols. Colors blend earthy mountain tones (ochre, sienna, deep greens) with mystical golds and the deep shadows of stone corridors. The mood evolves from adventurous uncertainty to intimate discovery and profound revelation, focusing on photorealistic detail within an archaeological adventure context.</style>\",\n\n\"title_img\": \"<title_img>A photorealistic poster for 'Echoes of Peru'. Depict a misty Andean mountain peak at sunrise, with dramatic golden light breaking through cloud cover. Two silhouetted figures stand at the edge of a rocky precipice - one holding an open journal, the other with a rolled map. Between them, carved into the cliffside, is an ancient stone doorway adorned with spiral eye symbols and Incan-style geometric patterns. The doorway glows faintly with internal golden light. Condors circle overhead against the vast sky. The scene captures both the grandeur of the Andes and the mystery of hidden archaeological wonders. No characters are clearly visible, just their silhouettes suggesting partnership and discovery.</title_img>\",\n\n\"scene_01_a\": \"<scene_01_a>A cloud-kissed mountain path in Peru's Sacred Valley captured in vivid photorealistic detail. Ancient stone walls, partially crumbled and overgrown with thick green vines, line a narrow trail carved into the mountainside. Thin silver mist drifts between the stones and hangs in the cool mountain air. Far below, a hidden river cuts through the deep canyon, its waters reflecting patches of sky. The path winds toward a vine-covered stone outcrop where faint ancient carvings are barely visible. Weathered stones show the passage of countless seasons. The atmosphere is mystical and charged with history. No characters are present, just the timeless mountain environment waiting to reveal its secrets.</scene_01_a>\",\n\n\"scene_01_b\": \"<scene_01_b>Close view of a vine-covered stone outcrop jutting from the Andean mountainside, shrouded in silver morning mist. Through the parted leaves and moss, an ancient carving emerges from the weathered rock face - a spiral eye symbol etched deep into the stone, its grooves catching a narrow shaft of golden sunlight that breaks through the clouds. The carving appears to pulse with faint inner light. Droplets of condensation cling to the vines, and small mountain flowers bloom in the cracks between stones. The air shimmers with mystery and ancient power. Beyond the ledge, a hidden pathway becomes faintly visible through the mist. No characters are present.</scene_01_b>\",\n\n\"scene_02_a\": \"<scene_02_a>A narrow trail clinging to the Andean cliffside, captured from human eye-level perspective. The path is carved from living rock, with mist curling around jagged stone fragments and scraps of ancient walls half-swallowed by earth and creeping vines. The trail surface shows worn stones polished by centuries of passage. Far below, an unseen river roars through the canyon depths, its sound echoing off the cliff walls. Patches of moss and small alpine plants grow between the stones. The atmosphere feels ancient and deliberate, as if the path itself were alive and watching. Cool mountain air carries the scent of stone and growing things. No characters are present.</scene_02_a>\",\n\n\"scene_02_b\": \"<scene_02_b>Interior of a narrow tunnel carved from smooth black volcanic rock, sloping gently downward into darkness. The walls are alive with faintly glowing bioluminescent moss and lichen that provide an ethereal green-gold illumination. Ancient carvings cover the tunnel walls - spirals, animal figures, constellations, and unblinking eye symbols that seem to shift in the organic light. The tunnel floor is worn smooth by countless footsteps over millennia. Droplets of water fall from unseen heights, echoing like distant heartbeats. The air is cool, damp, and carries the earthy scent of deep stone. Warm torchlight flickers against the carvings from an unseen source. No characters are present.</scene_02_b>\",\n\n\"scene_03_a\": \"<scene_03_a>A vast underground chamber with high, uneven walls covered in magnificent glowing murals depicting creation myths - oceans birthing mountains, skies split by lightning, human figures rising under the watchful gaze of faceless guardians. The murals spiral around the chamber walls, their pigments shimmering with bioluminescent moss that makes the scenes appear to move in the shifting light. At the center stands a squat stone pedestal carved with the spiral eye symbol, its grooves pulsing with faint golden light. The chamber floor is polished dark stone that reflects the mystical illumination. The atmosphere is sacred and alive with ancient power. No characters are present.</scene_03_a>\",\n\n\"scene_03_b\": \"<scene_03_b>View of a newly revealed stone archway and spiral stairwell, framed by ornate carved stonework. The doorway has just opened like the petals of an ancient stone flower, revealing steps that descend into shadow. Faint golden light spills up from the depths below, illuminating the geometric patterns carved into the archway's frame. The stairwell walls are smooth black stone with constellation patterns etched along the edges. Dust motes dance in the golden light, and the air seems to hum with expectation. The passage curves downward and out of sight, disappearing into mysterious depths. Behind the archway, the chamber's glow provides atmospheric backlighting. No characters are present.</scene_03_b>\",\n\n\"scene_04_a\": \"<scene_04_a>A carved spiral stairwell winding down through the living mountain, captured from human eye-level perspective looking down the descending curves. The walls are covered with ancient symbols and constellation maps that seem older than memory itself - some bright with moss-glow, others violently scratched and defaced as if someone tried to erase forbidden knowledge. The stairwell alternately narrows and widens with each turn, creating a hypnotic spiral pattern. Bioluminescent moss provides patches of ethereal light while deeper shadows pool between the carved symbols. The stone steps show the wear of countless passages over millennia. The air carries the deep pulse of the mountain's heartbeat. No characters are present.</scene_04_a>\",\n\n\"scene_04_b\": \"<scene_04_b>A vast stone antechamber with soaring arched walls and massive carved panels depicting scenes of creation, destruction, and rebirth in intricate detail. The panels show the rise and fall of civilizations, the dance of cosmic forces, and the eternal cycle of renewal. At the far end stands a massive circular stone doorway sealed with three interlocking rings, its surface etched with a spiral sun symbol surrounded by constellation patterns. The rings are masterworks of ancient engineering, each capable of independent rotation. Soft bioluminescent light illuminates inscriptions carved beneath the largest mural. The chamber feels like a temple, tomb, and library combined. No characters are present.</scene_04_b>\",\n\n\"scene_05_a\": \"<scene_05_a>A towering stone door carved into the living rock face, its surface dominated by three massive interlocking rings of polished obsidian and gold. Two of the rings now glow with faint golden light from within their carved grooves, their ancient mechanisms having accepted some profound truth. The third ring remains dark and silent, waiting for the final key. The door's surface is covered with intricate geometric patterns and symbols that seem to shift in the mystical light. The air around the door shimmers with expectation and power. Carved columns frame the entrance, and the chamber beyond hints at vast spaces filled with golden mist. No characters are present.</scene_05_a>\",\n\n\"scene_05_b\": \"<scene_05_b>A vast circular chamber with high, shadowed ceilings disappearing into darkness above. Black stone columns rise around the perimeter like ancient sentinels, their surfaces carved with protective symbols. Thick vines heavy with bioluminescent moss drip from the invisible ceiling, casting a soft greenish glow throughout the space. At the center of the room, a polished obsidian platform hovers mysteriously above a wide chasm filled with golden light. The floor is smooth dark stone that reflects the organic illumination from above. The atmosphere is sacred and timeless, part temple, part tomb, part memory. Ancient power hums through the air like a living heartbeat. No characters are present.</scene_05_b>\",\n\n\"scene_05_c\": \"<scene_05_c>The edge of a wide obsidian platform where the floor has shifted open to reveal a descending spiral staircase. The steps are carved from the same black stone as the columns above, curving gracefully downward into a luminous golden mist that rises from unseen depths. Faint geometric carvings line the inner edge of the stairwell walls, their patterns seeming to guide the eye downward. The golden light from below creates dramatic shadows and highlights, making the staircase appear both inviting and mysterious. The mist swirls gently, carrying whispers of ancient secrets. The staircase represents the final threshold to the deepest mysteries. No characters are present.</scene_05_c>\",\n\n\"scene_06_a\": \"<scene_06_a>Panoramic view of a hidden city within the mountain's heart - an impossible vista spread beneath a stone dome. The entire world unfolds below: a river of liquid gold snakes between graceful stone bridges, connecting districts of white towers and terraced gardens. The architecture blends seamlessly with the natural rock formations, as if the city grew from the mountain itself. An artificial dawn shines through crystalline formations in the stone ceiling, casting everything in warm, honey-colored light. Waterfalls of golden light cascade from high ledges, and bioluminescent gardens glow softly throughout the terraced levels. The city appears both ancient and eternal, sleeping but not dead. No characters are present in this impossible architectural marvel.</scene_06_a>\",\n\n\"scene_06_b\": \"<scene_06_b>The central plaza of the hidden city, bathed in soft moss-light and the glow from the golden river. A elegant stone bridge spans the luminous waterway, its arches reflected perfectly in the flowing light below. At the heart of the plaza stands an obsidian altar, simple yet profound, holding artifacts of immense significance. The plaza is surrounded by terraced gardens where exotic plants bloom in the eternal twilight, their flowers glowing with their own inner light. Ancient geometric patterns are inlaid into the plaza's stone floor, creating mandalas of meaning around the central altar. The atmosphere is peaceful, sacred, and alive with the whispered stories of ages. No characters are present in this place of final revelation.</scene_06_b>\",\n\n\"cutscene_01\": \"<cutscene_01>An intimate close-up of Carolina and Jack sharing their first kiss in the mystical chamber. Carolina, with her practical braids slightly disheveled and her green eyes closed, leans into Jack's embrace. Jack, his dark blonde hair catching the golden light, holds her gently but firmly, his blue-green eyes also closed in the moment. They stand on the obsidian platform, surrounded by the soft glow of bioluminescent moss and the ancient stone columns. The golden light from the chasm below creates a romantic halo around them. Their faces are illuminated by the warm mystical light, showing vulnerability and genuine connection. Their trekking clothes are dusty from the journey, making the moment feel earned and real. The composition focuses on their faces and the tender intimacy of the moment.</cutscene_01>\",\n\n\"character_01_a\": \"<character_01_a>Carolina, a determined linguist in her early 30s. Photorealistic style. Slim and athletic build with fair to lightly tanned skin from mountain sun. Dark blonde to light brown hair pulled back in two practical braids that frame her face, with small wisps escaped from the journey. Bright green eyes that show both intelligence and vulnerability, with fine lines from squinting at ancient texts. She wears a practical trekking outfit - clay-colored outdoor jacket over a neutral shirt, khaki hiking pants, sturdy boots. A worn leather satchel crosses her body, and a distinctive silver pendant hangs at her throat. Her expression is determined yet haunted, showing the weight of her father's legacy. She stands with confident posture despite emotional burdens. Plain dark background.</character_01_a>\",\n\n\"character_02_a\": \"<character_02_a>Jack, a charismatic treasure hunter in his mid-30s. Photorealistic style. Fit and muscular build with fair to lightly tanned skin weathered by outdoor adventures. Dark blonde to light brown hair with natural waves, slightly tousled and longer than neat. Striking blue-green eyes that shift between charming humor and serious intensity. He wears a well-worn brown leather jacket over a gray T-shirt, dark cargo pants with multiple pockets, and sturdy hiking boots. A leather cuff adorns one wrist, and his hands show the calluses of someone who works with tools and rope. His expression carries a subtly tired but charming smile that hints at deeper layers beneath the adventurous facade. He stands with confident, relaxed posture. Plain dark background.</character_02_a>\",\n\n\"character_03_a\": \"<character_03_a>Amaia, an Andean Indigenous guide around 40 years old. Photorealistic style. Short and sturdy build with warm bronze skin that speaks of mountain heritage. Long black hair woven into a single thick braid that falls over one shoulder, with small traditional ornaments woven through. Deep, dark eyes that hold ancient wisdom and quiet strength. She wears a beautifully patterned traditional poncho in earth tones over practical modern trekking clothes - sturdy pants and boots suitable for mountain travel. Her clothing blends cultural heritage with practical functionality. Her stance is confident and grounded, with a knowing smile that suggests she understands more than she reveals. Her hands show the strength of someone who knows the mountains intimately. Plain dark background.</character_03_a>\"\n}"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Echoes_of_Peru.json"
+    }
+  },
+  "2602": {
+    "inputs": {
+      "model": "RMBG-2.0",
+      "sensitivity": 1,
+      "process_res": 1280,
+      "mask_blur": 0,
+      "mask_offset": 0,
+      "invert_output": "Alpha",
+      "refine_foreground": false,
+      "background": "default",
+      "background_color": false,
+      "image": [
+        "2128",
+        0
+      ]
+    },
+    "class_type": "RMBG",
+    "_meta": {
+      "title": "Remove Background (RMBG)"
+    }
+  },
+  "2603": {
+    "inputs": {
+      "anything": [
+        "2195",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "Clean VRAM Used"
+    }
+  },
+  "2605": {
+    "inputs": {
+      "model": "RMBG-2.0",
+      "sensitivity": 1,
+      "process_res": 1280,
+      "mask_blur": 0,
+      "mask_offset": 0,
+      "invert_output": "Alpha",
+      "refine_foreground": false,
+      "background": "default",
+      "background_color": false,
+      "image": [
+        "2014",
+        0
+      ]
+    },
+    "class_type": "RMBG",
+    "_meta": {
+      "title": "Remove Background (RMBG)"
+    }
+  },
+  "2736": {
+    "inputs": {
+      "anything": [
+        "2601",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "Clean VRAM Used"
+    }
+  },
+  "2737": {
+    "inputs": {
+      "purge_cache": true,
+      "purge_models": true,
+      "anything": [
+        "2736",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: PurgeVRAM V2",
+    "_meta": {
+      "title": "LayerUtility: Purge VRAM V2"
+    }
+  },
+  "2738": {
+    "inputs": {
+      "purge_cache": true,
+      "purge_models": true,
+      "anything": [
+        "2116",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: PurgeVRAM V2",
+    "_meta": {
+      "title": "LayerUtility: Purge VRAM V2"
+    }
+  },
+  "2799": {
+    "inputs": {
+      "image": [
+        "2219",
+        0
+      ]
+    },
+    "class_type": "SplitImageWithAlpha",
+    "_meta": {
+      "title": "Split Image with Alpha"
+    }
+  },
+  "2800": {
+    "inputs": {
+      "image": "pasted/435d95ca0ebeed2837e01bb1fe23baec85aaa4ec197124df02e596f732572440.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "2988": {
+    "inputs": {
+      "detect_hand": "enable",
+      "detect_body": "enable",
+      "detect_face": "enable",
+      "resolution": 1024,
+      "scale_stick_for_xinsr_cn": "disable",
+      "image": [
+        "3004",
+        0
+      ]
+    },
+    "class_type": "OpenposePreprocessor",
+    "_meta": {
+      "title": "OpenPose Pose"
+    }
+  },
+  "3004": {
+    "inputs": {
+      "image": "f81f8451d793ad75c3b149b41f2727deb12ff9e8903d9a3842d020c045f484d6.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "3035": {
+    "inputs": {
+      "image": "cf6c4297b36dec3509fdb0c9743b156f9dfce81f60afea7ad1285cf9c7a68241.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "3036": {
+    "inputs": {
+      "image": "c3b00fa7c2187ea509d15b28467bdaf439a223e865b6048821e320a302595c4f.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "3110": {
+    "inputs": {
+      "filename_prefix": [
+        "3114",
+        0
+      ],
+      "images": [
+        "3193",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3114": {
+    "inputs": {
+      "text": "scene_01_a"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3174": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3175": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3176": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3181": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3182": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3183": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3184": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3185": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3186": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3199",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3187": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3196",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3188": {
+    "inputs": {
+      "model": [
+        "3199",
+        0
+      ],
+      "conditioning": [
+        "3190",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3190": {
+    "inputs": {
+      "text": [
+        "3195",
+        0
+      ],
+      "clip": [
+        "3185",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3192": {
+    "inputs": {
+      "noise": [
+        "3182",
+        0
+      ],
+      "guider": [
+        "3188",
+        0
+      ],
+      "sampler": [
+        "3183",
+        0
+      ],
+      "sigmas": [
+        "3186",
+        0
+      ],
+      "latent_image": [
+        "3181",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3193": {
+    "inputs": {
+      "samples": [
+        "3192",
+        0
+      ],
+      "vae": [
+        "3174",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3195": {
+    "inputs": {
+      "text": [
+        "3187",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3196": {
+    "inputs": {
+      "Opening_tag": [
+        "3197",
+        0
+      ],
+      "Closing_tag": [
+        "3198",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3197": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3184",
+        0
+      ],
+      "text_b": [
+        "3114",
+        0
+      ],
+      "text_c": [
+        "3176",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3198": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3175",
+        0
+      ],
+      "text_b": [
+        "3114",
+        0
+      ],
+      "text_c": [
+        "3176",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3199": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3200",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3200": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3453": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3454": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3455": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3460": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3461": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3462": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3463": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3464": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3465": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3472",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3466": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3471",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3467": {
+    "inputs": {
+      "model": [
+        "3472",
+        0
+      ],
+      "conditioning": [
+        "3469",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3469": {
+    "inputs": {
+      "text": [
+        "3479",
+        0
+      ],
+      "clip": [
+        "3464",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3470": {
+    "inputs": {
+      "samples": [
+        "3474",
+        0
+      ],
+      "vae": [
+        "3453",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3471": {
+    "inputs": {
+      "Opening_tag": [
+        "3477",
+        0
+      ],
+      "Closing_tag": [
+        "3476",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3472": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3473",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3473": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3474": {
+    "inputs": {
+      "noise": [
+        "3461",
+        0
+      ],
+      "guider": [
+        "3467",
+        0
+      ],
+      "sampler": [
+        "3462",
+        0
+      ],
+      "sigmas": [
+        "3465",
+        0
+      ],
+      "latent_image": [
+        "3460",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3476": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3454",
+        0
+      ],
+      "text_b": [
+        "3480",
+        0
+      ],
+      "text_c": [
+        "3455",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3477": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3463",
+        0
+      ],
+      "text_b": [
+        "3480",
+        0
+      ],
+      "text_c": [
+        "3455",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3479": {
+    "inputs": {
+      "text": [
+        "3466",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3480": {
+    "inputs": {
+      "text": "scene_01_b"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3481": {
+    "inputs": {
+      "filename_prefix": [
+        "3480",
+        0
+      ],
+      "images": [
+        "3470",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3482": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3483": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3484": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3489": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3490": {
+    "inputs": {
+      "noise_seed": 1019
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3491": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3492": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3493": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3494": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3501",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3495": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3500",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3496": {
+    "inputs": {
+      "model": [
+        "3501",
+        0
+      ],
+      "conditioning": [
+        "3498",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3498": {
+    "inputs": {
+      "text": [
+        "3508",
+        0
+      ],
+      "clip": [
+        "3493",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3499": {
+    "inputs": {
+      "samples": [
+        "3503",
+        0
+      ],
+      "vae": [
+        "3482",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3500": {
+    "inputs": {
+      "Opening_tag": [
+        "3506",
+        0
+      ],
+      "Closing_tag": [
+        "3505",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3501": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3502",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3502": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3503": {
+    "inputs": {
+      "noise": [
+        "3490",
+        0
+      ],
+      "guider": [
+        "3496",
+        0
+      ],
+      "sampler": [
+        "3491",
+        0
+      ],
+      "sigmas": [
+        "3494",
+        0
+      ],
+      "latent_image": [
+        "3489",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3505": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3483",
+        0
+      ],
+      "text_b": [
+        "3509",
+        0
+      ],
+      "text_c": [
+        "3484",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3506": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3492",
+        0
+      ],
+      "text_b": [
+        "3509",
+        0
+      ],
+      "text_c": [
+        "3484",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3508": {
+    "inputs": {
+      "text": [
+        "3495",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3509": {
+    "inputs": {
+      "text": "scene_02_a"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3510": {
+    "inputs": {
+      "filename_prefix": [
+        "3509",
+        0
+      ],
+      "images": [
+        "3499",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3511": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3512": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3513": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3518": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3519": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3520": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3521": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3522": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3523": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3530",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3524": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3529",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3525": {
+    "inputs": {
+      "model": [
+        "3530",
+        0
+      ],
+      "conditioning": [
+        "3527",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3527": {
+    "inputs": {
+      "text": [
+        "3537",
+        0
+      ],
+      "clip": [
+        "3522",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3528": {
+    "inputs": {
+      "samples": [
+        "3532",
+        0
+      ],
+      "vae": [
+        "3511",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3529": {
+    "inputs": {
+      "Opening_tag": [
+        "3535",
+        0
+      ],
+      "Closing_tag": [
+        "3534",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3530": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3531",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3531": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3532": {
+    "inputs": {
+      "noise": [
+        "3519",
+        0
+      ],
+      "guider": [
+        "3525",
+        0
+      ],
+      "sampler": [
+        "3520",
+        0
+      ],
+      "sigmas": [
+        "3523",
+        0
+      ],
+      "latent_image": [
+        "3518",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3534": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3512",
+        0
+      ],
+      "text_b": [
+        "3538",
+        0
+      ],
+      "text_c": [
+        "3513",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3535": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3521",
+        0
+      ],
+      "text_b": [
+        "3538",
+        0
+      ],
+      "text_c": [
+        "3513",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3537": {
+    "inputs": {
+      "text": [
+        "3524",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3538": {
+    "inputs": {
+      "text": "scene_02_b"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3539": {
+    "inputs": {
+      "filename_prefix": [
+        "3538",
+        0
+      ],
+      "images": [
+        "3528",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3540": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3541": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3542": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3547": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3548": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3549": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3550": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3551": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3552": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3559",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3553": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3558",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3554": {
+    "inputs": {
+      "model": [
+        "3559",
+        0
+      ],
+      "conditioning": [
+        "3556",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3556": {
+    "inputs": {
+      "text": [
+        "3566",
+        0
+      ],
+      "clip": [
+        "3551",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3557": {
+    "inputs": {
+      "samples": [
+        "3561",
+        0
+      ],
+      "vae": [
+        "3540",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3558": {
+    "inputs": {
+      "Opening_tag": [
+        "3564",
+        0
+      ],
+      "Closing_tag": [
+        "3563",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3559": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3560",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3560": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3561": {
+    "inputs": {
+      "noise": [
+        "3548",
+        0
+      ],
+      "guider": [
+        "3554",
+        0
+      ],
+      "sampler": [
+        "3549",
+        0
+      ],
+      "sigmas": [
+        "3552",
+        0
+      ],
+      "latent_image": [
+        "3547",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3563": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3541",
+        0
+      ],
+      "text_b": [
+        "3567",
+        0
+      ],
+      "text_c": [
+        "3542",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3564": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3550",
+        0
+      ],
+      "text_b": [
+        "3567",
+        0
+      ],
+      "text_c": [
+        "3542",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3566": {
+    "inputs": {
+      "text": [
+        "3553",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3567": {
+    "inputs": {
+      "text": "scene_03_a"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3568": {
+    "inputs": {
+      "filename_prefix": [
+        "3567",
+        0
+      ],
+      "images": [
+        "3557",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3569": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3570": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3571": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3576": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3577": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3578": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3579": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3580": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3581": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3588",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3582": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3587",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3583": {
+    "inputs": {
+      "model": [
+        "3588",
+        0
+      ],
+      "conditioning": [
+        "3585",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3585": {
+    "inputs": {
+      "text": [
+        "3595",
+        0
+      ],
+      "clip": [
+        "3580",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3586": {
+    "inputs": {
+      "samples": [
+        "3590",
+        0
+      ],
+      "vae": [
+        "3569",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3587": {
+    "inputs": {
+      "Opening_tag": [
+        "3593",
+        0
+      ],
+      "Closing_tag": [
+        "3592",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3588": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3589",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3589": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3590": {
+    "inputs": {
+      "noise": [
+        "3577",
+        0
+      ],
+      "guider": [
+        "3583",
+        0
+      ],
+      "sampler": [
+        "3578",
+        0
+      ],
+      "sigmas": [
+        "3581",
+        0
+      ],
+      "latent_image": [
+        "3576",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3592": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3570",
+        0
+      ],
+      "text_b": [
+        "3596",
+        0
+      ],
+      "text_c": [
+        "3571",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3593": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3579",
+        0
+      ],
+      "text_b": [
+        "3596",
+        0
+      ],
+      "text_c": [
+        "3571",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3595": {
+    "inputs": {
+      "text": [
+        "3582",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3596": {
+    "inputs": {
+      "text": "scene_03_b"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3597": {
+    "inputs": {
+      "filename_prefix": [
+        "3596",
+        0
+      ],
+      "images": [
+        "3586",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3598": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3599": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3600": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3605": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3606": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3607": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3608": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3609": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3610": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3617",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3611": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3616",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3612": {
+    "inputs": {
+      "model": [
+        "3617",
+        0
+      ],
+      "conditioning": [
+        "3614",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3614": {
+    "inputs": {
+      "text": [
+        "3624",
+        0
+      ],
+      "clip": [
+        "3609",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3615": {
+    "inputs": {
+      "samples": [
+        "3619",
+        0
+      ],
+      "vae": [
+        "3598",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3616": {
+    "inputs": {
+      "Opening_tag": [
+        "3622",
+        0
+      ],
+      "Closing_tag": [
+        "3621",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3617": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3618",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3618": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3619": {
+    "inputs": {
+      "noise": [
+        "3606",
+        0
+      ],
+      "guider": [
+        "3612",
+        0
+      ],
+      "sampler": [
+        "3607",
+        0
+      ],
+      "sigmas": [
+        "3610",
+        0
+      ],
+      "latent_image": [
+        "3605",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3621": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3599",
+        0
+      ],
+      "text_b": [
+        "3625",
+        0
+      ],
+      "text_c": [
+        "3600",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3622": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3608",
+        0
+      ],
+      "text_b": [
+        "3625",
+        0
+      ],
+      "text_c": [
+        "3600",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3624": {
+    "inputs": {
+      "text": [
+        "3611",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3625": {
+    "inputs": {
+      "text": "scene_04_a"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3626": {
+    "inputs": {
+      "filename_prefix": [
+        "3625",
+        0
+      ],
+      "images": [
+        "3615",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3721": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3722": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3723": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3728": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3729": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3730": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3731": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3732": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3739",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3733": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3738",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3734": {
+    "inputs": {
+      "model": [
+        "3739",
+        0
+      ],
+      "conditioning": [
+        "3736",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3736": {
+    "inputs": {
+      "text": [
+        "3746",
+        0
+      ],
+      "clip": [
+        "3731",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3737": {
+    "inputs": {
+      "samples": [
+        "3741",
+        0
+      ],
+      "vae": [
+        "3721",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3738": {
+    "inputs": {
+      "Opening_tag": [
+        "3744",
+        0
+      ],
+      "Closing_tag": [
+        "3743",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3739": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3740",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3740": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3741": {
+    "inputs": {
+      "noise": [
+        "3728",
+        0
+      ],
+      "guider": [
+        "3734",
+        0
+      ],
+      "sampler": [
+        "3729",
+        0
+      ],
+      "sigmas": [
+        "3732",
+        0
+      ],
+      "latent_image": [
+        "3747",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3743": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3722",
+        0
+      ],
+      "text_b": [
+        "3749",
+        0
+      ],
+      "text_c": [
+        "3723",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3744": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3730",
+        0
+      ],
+      "text_b": [
+        "3749",
+        0
+      ],
+      "text_c": [
+        "3723",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3746": {
+    "inputs": {
+      "text": [
+        "3733",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3747": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3748": {
+    "inputs": {
+      "filename_prefix": [
+        "3749",
+        0
+      ],
+      "images": [
+        "3737",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3749": {
+    "inputs": {
+      "text": "scene_04_b"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3768": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3769": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3770": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3775": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3776": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3777": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3778": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3779": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3786",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3780": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3785",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3781": {
+    "inputs": {
+      "model": [
+        "3786",
+        0
+      ],
+      "conditioning": [
+        "3783",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3783": {
+    "inputs": {
+      "text": [
+        "3792",
+        0
+      ],
+      "clip": [
+        "3778",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3784": {
+    "inputs": {
+      "samples": [
+        "3787",
+        0
+      ],
+      "vae": [
+        "3768",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3785": {
+    "inputs": {
+      "Opening_tag": [
+        "3790",
+        0
+      ],
+      "Closing_tag": [
+        "3789",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3786": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3795",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3787": {
+    "inputs": {
+      "noise": [
+        "3775",
+        0
+      ],
+      "guider": [
+        "3781",
+        0
+      ],
+      "sampler": [
+        "3776",
+        0
+      ],
+      "sigmas": [
+        "3779",
+        0
+      ],
+      "latent_image": [
+        "3793",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3789": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3769",
+        0
+      ],
+      "text_b": [
+        "3796",
+        0
+      ],
+      "text_c": [
+        "3770",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3790": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3777",
+        0
+      ],
+      "text_b": [
+        "3796",
+        0
+      ],
+      "text_c": [
+        "3770",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3792": {
+    "inputs": {
+      "text": [
+        "3780",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3793": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3794": {
+    "inputs": {
+      "filename_prefix": [
+        "3796",
+        0
+      ],
+      "images": [
+        "3784",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3795": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3796": {
+    "inputs": {
+      "text": "scene_05_a"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3798": {
+    "inputs": {
+      "text": "A semi-realistic digital painting style blending modern mystery with a touch of romance and suspense. The visuals are rich and atmospheric. a background image for a game. The background should be an open-plan scene, viewed from a human eye level, with a focus on creating a cohesive environment. Ensure the scene has no people in the foreground. The High Loom Chamber, a sacred, circular hall at the apex of the castle. The walls are made of seamless glass, revealing the starry night sky beyond. In the center stands a massive, ancient loom, its frame carved from glowing silverwood, its strings humming with latent power. Directly above is an open dome, allowing the light of a brilliant full moon to pour down a silver stream and illuminate the loom in a column of stream of silver light. The atmosphere is solemn, sacred, and charged with immense power and destiny. No characters are present. Photorealistic style with a luminous fantasy romance aesthetic. Emphasize ethereal light and rich textures—glowing silver thread, shimmering silk, translucent crystal, heavy velvet, and ancient polished wood. Lighting is key: warm, flickering candlelight for intimate village scenes; cool, brilliant moonlight pouring through grand arches in the Moon Court; and soft, ambient glows from magical fabrics themselves. Colors are a palette of silver, crystal-white, and deep moonlit blues, accented by rich jewel tones and the occasional warm gold. The mood evolves from cozy solitude to awe-inspiring magic, courtly tension, and profound, luminous intimacy."
+    },
+    "class_type": "Text",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3801": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3802": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3803": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3807": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3808": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3809": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3810": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3815",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3811": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3827",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3812": {
+    "inputs": {
+      "model": [
+        "3815",
+        0
+      ],
+      "conditioning": [
+        "3821",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3814": {
+    "inputs": {
+      "samples": [
+        "3816",
+        0
+      ],
+      "vae": [
+        "3801",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3815": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3820",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3816": {
+    "inputs": {
+      "noise": [
+        "3807",
+        0
+      ],
+      "guider": [
+        "3812",
+        0
+      ],
+      "sampler": [
+        "3808",
+        0
+      ],
+      "sigmas": [
+        "3810",
+        0
+      ],
+      "latent_image": [
+        "3819",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3819": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3820": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3821": {
+    "inputs": {
+      "text": [
+        "3829",
+        0
+      ],
+      "clip": [
+        "3809",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3822": {
+    "inputs": {
+      "filename_prefix": [
+        "3828",
+        0
+      ],
+      "images": [
+        "3814",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3823": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3824": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3823",
+        0
+      ],
+      "text_b": [
+        "3828",
+        0
+      ],
+      "text_c": [
+        "3803",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3825": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3802",
+        0
+      ],
+      "text_b": [
+        "3828",
+        0
+      ],
+      "text_c": [
+        "3803",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3827": {
+    "inputs": {
+      "Opening_tag": [
+        "3824",
+        0
+      ],
+      "Closing_tag": [
+        "3825",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3828": {
+    "inputs": {
+      "text": "scene_05_b"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3829": {
+    "inputs": {
+      "text": [
+        "3811",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3830": {
+    "inputs": {
+      "text": "A semi-realistic digital painting style blending modern mystery with a touch of romance and suspense. The visuals are rich and atmospheric. a background image for a game. The background should be an open-plan scene, viewed from a human eye level, with a focus on creating a cohesive environment. Ensure the scene has no people in the foreground. The High Loom Chamber, a sacred, circular hall at the apex of the castle. The walls are made of seamless glass, revealing the starry night sky beyond. In the center stands a massive, ancient loom, its frame carved from glowing silverwood, its strings humming with latent power. Directly above is an open dome, allowing the light of a brilliant full moon to pour down a silver stream and illuminate the loom in a column of stream of silver light. The atmosphere is solemn, sacred, and charged with immense power and destiny. No characters are present. Photorealistic style with a luminous fantasy romance aesthetic. Emphasize ethereal light and rich textures—glowing silver thread, shimmering silk, translucent crystal, heavy velvet, and ancient polished wood. Lighting is key: warm, flickering candlelight for intimate village scenes; cool, brilliant moonlight pouring through grand arches in the Moon Court; and soft, ambient glows from magical fabrics themselves. Colors are a palette of silver, crystal-white, and deep moonlit blues, accented by rich jewel tones and the occasional warm gold. The mood evolves from cozy solitude to awe-inspiring magic, courtly tension, and profound, luminous intimacy."
+    },
+    "class_type": "Text",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3831": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3832": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3833": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3837": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3838": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3839": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3840": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3845",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3841": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3857",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3842": {
+    "inputs": {
+      "model": [
+        "3845",
+        0
+      ],
+      "conditioning": [
+        "3851",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3844": {
+    "inputs": {
+      "samples": [
+        "3846",
+        0
+      ],
+      "vae": [
+        "3831",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3845": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3850",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3846": {
+    "inputs": {
+      "noise": [
+        "3837",
+        0
+      ],
+      "guider": [
+        "3842",
+        0
+      ],
+      "sampler": [
+        "3838",
+        0
+      ],
+      "sigmas": [
+        "3840",
+        0
+      ],
+      "latent_image": [
+        "3849",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3849": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3850": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3851": {
+    "inputs": {
+      "text": [
+        "3859",
+        0
+      ],
+      "clip": [
+        "3839",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3852": {
+    "inputs": {
+      "filename_prefix": [
+        "3858",
+        0
+      ],
+      "images": [
+        "3844",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3853": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3854": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3853",
+        0
+      ],
+      "text_b": [
+        "3858",
+        0
+      ],
+      "text_c": [
+        "3833",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3855": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3832",
+        0
+      ],
+      "text_b": [
+        "3858",
+        0
+      ],
+      "text_c": [
+        "3833",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3857": {
+    "inputs": {
+      "Opening_tag": [
+        "3854",
+        0
+      ],
+      "Closing_tag": [
+        "3855",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3858": {
+    "inputs": {
+      "text": "scene_05_c"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3859": {
+    "inputs": {
+      "text": [
+        "3841",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3860": {
+    "inputs": {
+      "text": "A semi-realistic digital painting style blending modern mystery with a touch of romance and suspense. The visuals are rich and atmospheric. a background image for a game. The background should be an open-plan scene, viewed from a human eye level, with a focus on creating a cohesive environment. Ensure the scene has no people in the foreground. The High Loom Chamber, a sacred, circular hall at the apex of the castle. The walls are made of seamless glass, revealing the starry night sky beyond. In the center stands a massive, ancient loom, its frame carved from glowing silverwood, its strings humming with latent power. Directly above is an open dome, allowing the light of a brilliant full moon to pour down a silver stream and illuminate the loom in a column of stream of silver light. The atmosphere is solemn, sacred, and charged with immense power and destiny. No characters are present. Photorealistic style with a luminous fantasy romance aesthetic. Emphasize ethereal light and rich textures—glowing silver thread, shimmering silk, translucent crystal, heavy velvet, and ancient polished wood. Lighting is key: warm, flickering candlelight for intimate village scenes; cool, brilliant moonlight pouring through grand arches in the Moon Court; and soft, ambient glows from magical fabrics themselves. Colors are a palette of silver, crystal-white, and deep moonlit blues, accented by rich jewel tones and the occasional warm gold. The mood evolves from cozy solitude to awe-inspiring magic, courtly tension, and profound, luminous intimacy."
+    },
+    "class_type": "Text",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3861": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3862": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3863": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3867": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3868": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3869": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3870": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3875",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3871": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3887",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3872": {
+    "inputs": {
+      "model": [
+        "3875",
+        0
+      ],
+      "conditioning": [
+        "3881",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3874": {
+    "inputs": {
+      "samples": [
+        "3876",
+        0
+      ],
+      "vae": [
+        "3861",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3875": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3880",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3876": {
+    "inputs": {
+      "noise": [
+        "3867",
+        0
+      ],
+      "guider": [
+        "3872",
+        0
+      ],
+      "sampler": [
+        "3868",
+        0
+      ],
+      "sigmas": [
+        "3870",
+        0
+      ],
+      "latent_image": [
+        "3879",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3879": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3880": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3881": {
+    "inputs": {
+      "text": [
+        "3889",
+        0
+      ],
+      "clip": [
+        "3869",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3882": {
+    "inputs": {
+      "filename_prefix": [
+        "3888",
+        0
+      ],
+      "images": [
+        "3874",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3883": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3884": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3883",
+        0
+      ],
+      "text_b": [
+        "3888",
+        0
+      ],
+      "text_c": [
+        "3863",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3885": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3862",
+        0
+      ],
+      "text_b": [
+        "3888",
+        0
+      ],
+      "text_c": [
+        "3863",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3887": {
+    "inputs": {
+      "Opening_tag": [
+        "3884",
+        0
+      ],
+      "Closing_tag": [
+        "3885",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3888": {
+    "inputs": {
+      "text": "scene_06_a"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3889": {
+    "inputs": {
+      "text": [
+        "3871",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3890": {
+    "inputs": {
+      "text": "A semi-realistic digital painting style blending modern mystery with a touch of romance and suspense. The visuals are rich and atmospheric. a background image for a game. The background should be an open-plan scene, viewed from a human eye level, with a focus on creating a cohesive environment. Ensure the scene has no people in the foreground. The High Loom Chamber, a sacred, circular hall at the apex of the castle. The walls are made of seamless glass, revealing the starry night sky beyond. In the center stands a massive, ancient loom, its frame carved from glowing silverwood, its strings humming with latent power. Directly above is an open dome, allowing the light of a brilliant full moon to pour down a silver stream and illuminate the loom in a column of stream of silver light. The atmosphere is solemn, sacred, and charged with immense power and destiny. No characters are present. Photorealistic style with a luminous fantasy romance aesthetic. Emphasize ethereal light and rich textures—glowing silver thread, shimmering silk, translucent crystal, heavy velvet, and ancient polished wood. Lighting is key: warm, flickering candlelight for intimate village scenes; cool, brilliant moonlight pouring through grand arches in the Moon Court; and soft, ambient glows from magical fabrics themselves. Colors are a palette of silver, crystal-white, and deep moonlit blues, accented by rich jewel tones and the occasional warm gold. The mood evolves from cozy solitude to awe-inspiring magic, courtly tension, and profound, luminous intimacy."
+    },
+    "class_type": "Text",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3891": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3892": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3893": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3897": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3898": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3899": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3900": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3905",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3901": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3917",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3902": {
+    "inputs": {
+      "model": [
+        "3905",
+        0
+      ],
+      "conditioning": [
+        "3911",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3904": {
+    "inputs": {
+      "samples": [
+        "3906",
+        0
+      ],
+      "vae": [
+        "3891",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3905": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3910",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3906": {
+    "inputs": {
+      "noise": [
+        "3897",
+        0
+      ],
+      "guider": [
+        "3902",
+        0
+      ],
+      "sampler": [
+        "3898",
+        0
+      ],
+      "sigmas": [
+        "3900",
+        0
+      ],
+      "latent_image": [
+        "3909",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3909": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "3910": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3911": {
+    "inputs": {
+      "text": [
+        "3919",
+        0
+      ],
+      "clip": [
+        "3899",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3912": {
+    "inputs": {
+      "filename_prefix": [
+        "3918",
+        0
+      ],
+      "images": [
+        "3904",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3913": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3914": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3913",
+        0
+      ],
+      "text_b": [
+        "3918",
+        0
+      ],
+      "text_c": [
+        "3893",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3915": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3892",
+        0
+      ],
+      "text_b": [
+        "3918",
+        0
+      ],
+      "text_c": [
+        "3893",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3917": {
+    "inputs": {
+      "Opening_tag": [
+        "3914",
+        0
+      ],
+      "Closing_tag": [
+        "3915",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3918": {
+    "inputs": {
+      "text": "scene_06_b"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3919": {
+    "inputs": {
+      "text": [
+        "3901",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3920": {
+    "inputs": {
+      "text": "A semi-realistic digital painting style blending modern mystery with a touch of romance and suspense. The visuals are rich and atmospheric. a background image for a game. The background should be an open-plan scene, viewed from a human eye level, with a focus on creating a cohesive environment. Ensure the scene has no people in the foreground. The High Loom Chamber, a sacred, circular hall at the apex of the castle. The walls are made of seamless glass, revealing the starry night sky beyond. In the center stands a massive, ancient loom, its frame carved from glowing silverwood, its strings humming with latent power. Directly above is an open dome, allowing the light of a brilliant full moon to pour down a silver stream and illuminate the loom in a column of stream of silver light. The atmosphere is solemn, sacred, and charged with immense power and destiny. No characters are present. Photorealistic style with a luminous fantasy romance aesthetic. Emphasize ethereal light and rich textures—glowing silver thread, shimmering silk, translucent crystal, heavy velvet, and ancient polished wood. Lighting is key: warm, flickering candlelight for intimate village scenes; cool, brilliant moonlight pouring through grand arches in the Moon Court; and soft, ambient glows from magical fabrics themselves. Colors are a palette of silver, crystal-white, and deep moonlit blues, accented by rich jewel tones and the occasional warm gold. The mood evolves from cozy solitude to awe-inspiring magic, courtly tension, and profound, luminous intimacy."
+    },
+    "class_type": "Text",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3959": {
+    "inputs": {
+      "text": "a background image for a game. The background should be an open-plan scene, viewed from a human eye level, with a focus on creating a cohesive environment. Ensure the scene has no people in the foreground."
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "bg_prompt"
+    }
+  },
+  "3961": {
+    "inputs": {
+      "key": "POSE",
+      "value": [
+        "2988",
+        0
+      ]
+    },
+    "class_type": "Setter",
+    "_meta": {
+      "title": "Set_POSE"
+    }
+  },
+  "3965": {
+    "inputs": {
+      "key": "POSE"
+    },
+    "class_type": "Getter",
+    "_meta": {
+      "title": "Get_POSE"
+    }
+  },
+  "3966": {
+    "inputs": {
+      "key": "POSE"
+    },
+    "class_type": "Getter",
+    "_meta": {
+      "title": "Get_POSE"
+    }
+  },
+  "3967": {
+    "inputs": {
+      "anything": [
+        "2011",
+        0
+      ]
+    },
+    "class_type": "Anything Everywhere",
+    "_meta": {
+      "title": "Anything Everywhere"
+    }
+  },
+  "3968": {
+    "inputs": {
+      "anything": [
+        "2038",
+        0
+      ]
+    },
+    "class_type": "Anything Everywhere",
+    "_meta": {
+      "title": "Anything Everywhere"
+    }
+  },
+  "3969": {
+    "inputs": {
+      "anything": [
+        "2003",
+        0
+      ]
+    },
+    "class_type": "Anything Everywhere",
+    "_meta": {
+      "title": "Anything Everywhere"
+    }
+  },
+  "3970": {
+    "inputs": {
+      "vae_name": "ae.sft"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "3971": {
+    "inputs": {
+      "text": "</"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3972": {
+    "inputs": {
+      "text": ">"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3976": {
+    "inputs": {
+      "noise_seed": 1013
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3977": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3978": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "3979": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 35,
+      "denoise": 1,
+      "model": [
+        "3984",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "3980": {
+    "inputs": {
+      "delimiter": " ",
+      "clean_whitespace": "false",
+      "text_a": [
+        "2220",
+        0
+      ],
+      "text_b": [
+        "1561",
+        0
+      ],
+      "text_c": [
+        "3993",
+        1
+      ],
+      "text_d": [
+        "1380",
+        1
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3981": {
+    "inputs": {
+      "model": [
+        "3984",
+        0
+      ],
+      "conditioning": [
+        "3987",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "3983": {
+    "inputs": {
+      "samples": [
+        "3985",
+        0
+      ],
+      "vae": [
+        "3970",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "3984": {
+    "inputs": {
+      "lora_name": "C4R700N_prod_v1.2.safetensors",
+      "strength_model": 0.10000000000000002,
+      "model": [
+        "3996",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "3985": {
+    "inputs": {
+      "noise": [
+        "3976",
+        0
+      ],
+      "guider": [
+        "3981",
+        0
+      ],
+      "sampler": [
+        "3977",
+        0
+      ],
+      "sigmas": [
+        "3979",
+        0
+      ],
+      "latent_image": [
+        "3997",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3987": {
+    "inputs": {
+      "text": [
+        "3994",
+        0
+      ],
+      "clip": [
+        "3978",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3988": {
+    "inputs": {
+      "filename_prefix": [
+        "4001",
+        0
+      ],
+      "images": [
+        "3983",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "3989": {
+    "inputs": {
+      "text": "<"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3990": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3989",
+        0
+      ],
+      "text_b": [
+        "4001",
+        0
+      ],
+      "text_c": [
+        "3972",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3991": {
+    "inputs": {
+      "delimiter": "",
+      "clean_whitespace": "false",
+      "text_a": [
+        "3971",
+        0
+      ],
+      "text_b": [
+        "4001",
+        0
+      ],
+      "text_c": [
+        "3972",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "3993": {
+    "inputs": {
+      "Opening_tag": [
+        "3990",
+        0
+      ],
+      "Closing_tag": [
+        "3991",
+        0
+      ],
+      "Open_tag_instance": 1,
+      "Close_tag_instance": 1,
+      "Remove_tags": false,
+      "Pass_Through_on_error": true,
+      "Text": [
+        "2737",
+        0
+      ]
+    },
+    "class_type": "Remove Text",
+    "_meta": {
+      "title": "Remove Text Block🧸"
+    }
+  },
+  "3994": {
+    "inputs": {
+      "text": [
+        "3980",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "3995": {
+    "inputs": {
+      "text": "A semi-realistic digital painting style blending modern mystery with a touch of romance and suspense. The visuals are rich and atmospheric. a background image for a game. The background should be an open-plan scene, viewed from a human eye level, with a focus on creating a cohesive environment. Ensure the scene has no people in the foreground. The High Loom Chamber, a sacred, circular hall at the apex of the castle. The walls are made of seamless glass, revealing the starry night sky beyond. In the center stands a massive, ancient loom, its frame carved from glowing silverwood, its strings humming with latent power. Directly above is an open dome, allowing the light of a brilliant full moon to pour down a silver stream and illuminate the loom in a column of stream of silver light. The atmosphere is solemn, sacred, and charged with immense power and destiny. No characters are present. Photorealistic style with a luminous fantasy romance aesthetic. Emphasize ethereal light and rich textures—glowing silver thread, shimmering silk, translucent crystal, heavy velvet, and ancient polished wood. Lighting is key: warm, flickering candlelight for intimate village scenes; cool, brilliant moonlight pouring through grand arches in the Moon Court; and soft, ambient glows from magical fabrics themselves. Colors are a palette of silver, crystal-white, and deep moonlit blues, accented by rich jewel tones and the occasional warm gold. The mood evolves from cozy solitude to awe-inspiring magic, courtly tension, and profound, luminous intimacy."
+    },
+    "class_type": "Text",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "3996": {
+    "inputs": {
+      "unet_name": "flux1-dev.sft",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3997": {
+    "inputs": {
+      "resolution": "1024x1024 (1.0)",
+      "batch_size": 4,
+      "width_override": 1024,
+      "height_override": 1024
+    },
+    "class_type": "SDXLEmptyLatentSizePicker+",
+    "_meta": {
+      "title": "🔧 Empty Latent Size Picker"
+    }
+  },
+  "4001": {
+    "inputs": {
+      "text": "cutscene_01_a"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "4071": {
+    "inputs": {
+      "text": "{\n\"style\": \"<style>Hyper-photorealistic, high-detail cinematic style with a modern adventure aesthetic. The visual language is built on high contrast and intricate textures. Emphasize the tactile quality of surfaces: the rough grain of weathered stone, the subtle weave of fabric, the damp sheen on moss, the cracked grain of old leather. Lighting is a key element, employing dramatic high-contrast and chiaroscuro principles: brilliant, sharp highlights cut through deep, crushed shadows. Expect volumetric light rays, specular reflections on wet surfaces, and strong rim lighting. The color palette blends earthy tones (khaki, clay, deep greens) with the deep blacks of shadow and brilliant pops of golden or bioluminescent light, creating a rich, dynamic range. The mood is cinematic, intense, and immersive, focusing on tack-sharp detail within a forgotten, ancient world.</style>\",\n\"title_img\": \"<title_img>A hyper-photorealistic, high-contrast poster for 'Echoes of Peru'. At a precipice in the Andes, Carolina and Jack are silhouetted against a brilliant sunrise. The low, golden sun creates stark rim lighting around their figures, highlighting the texture of their hair and gear. Carolina's journal and Jack's map catch the sharp light. The opposing cliff face, with its carved stone doorway, is emerging from deep morning shadow, its details sharply defined where the light hits. The mist below is a sea of white, contrasting with the dark, jagged peaks. The mood is cinematic, full of high-stakes adventure and shared destiny.</title_img>\",\n\"scene_01_a\": \"<scene_01_a>A hyper-photorealistic, high-contrast view of a mountain path in Peru's Sacred Valley. Brilliant, high-altitude sunlight cuts sharply through thin, swirling mist, creating moving patterns of light and deep shadow on the rocky trail. The ancient stone walls and twisting vines are rendered in tack-sharp detail, with specular highlights on damp leaves. The canyon below is filled with dark, inky shadow, providing a stark contrast to the sunlit path. No characters are present.</scene_01_a>\",\n\"scene_01_b\": \"<scene_01_b>A detailed, high-contrast photorealistic close-up of a vine-covered stone outcrop. A single, brilliant shaft of sunlight acts as a spotlight, creating a dramatic chiaroscuro effect. The illuminated spiral eye carving is rendered in sharp detail, its etched lines stark against the deep shadow of the surrounding rock. Individual water droplets on the damp moss and leaves glint with specular highlights. The textures are incredibly detailed. Strictly no main characters.</scene_01_b>\",\n\"scene_02_a\": \"<scene_02_a>Hyper-photorealistic, high-contrast view of a narrow trail on a sheer cliffside. The scene is defined by the stark difference between the brightly sunlit edges of the jagged rocks and the deep, black shadows of the canyon below. Mist swirls in the abyss, catching the light. The texture of the damp, mossy stone path is tack-sharp and highly detailed. The atmosphere is perilous and awe-inspiring. No characters are present.</scene_02_a>\",\n\"scene_02_b\": \"<scene_02_b>Hyper-photorealistic interior of a narrow rock tunnel, defined by dramatic chiaroscuro lighting. A single, flickering torchlight source creates high contrast, casting deep, dancing shadows and sharp, warm highlights on the wet, smooth black stone walls. The glowing bioluminescent moss provides brilliant, contrasting points of emerald light against the darkness. The intricate details of the ancient carvings are revealed and hidden by the moving light. No characters are present.</scene_02_b>\",\n\"scene_03_a\": \"<scene_03_a>A photorealistic, wide-angle view of a vast underground chamber with dramatic high-contrast lighting. A single source of brilliant golden light pulses from a central stone pedestal, casting long, sharp-edged shadows from unseen formations across the smooth, dark stone floor. The ancient murals on the far walls are partially illuminated, their details emerging from the deep, inky blackness of the cavern's recesses. The air has a tangible, dusty quality, with motes visible in the light rays. No characters present.</scene_03_a>\",\n\"scene_03_b\": \"<scene_03_b>A high-contrast, photorealistic shot looking through a newly opened, ornate stone doorway. Brilliant golden light from the chamber spills out, creating a stark, glowing frame and casting a long, sharp shadow of the doorway itself. Beyond the threshold, the first few steps of a spiral stairwell are brightly lit before descending into absolute, impenetrable darkness. The transition from light to dark is abrupt and dramatic. Strictly no main characters.</scene_03_b>\",\n\"scene_04_a\": \"<scene_04_a>A detailed, photorealistic view down a spiral stairwell, emphasizing high contrast. The scene is lit from an unseen source below or above, with light scraping across the stone walls to highlight the tack-sharp texture of the rock and the intricate details of the ancient symbols. The rest of the stairwell is plunged into deep, crushed blacks, creating a claustrophobic and mysterious atmosphere where every step feels like a descent into the unknown. No characters present.</scene_04_a>\",\n\"scene_04_b\": \"<scene_04_b>A hyper-photorealistic view of a vast, stone antechamber, lit with dramatic, high-contrast lighting. The massive carved panels are lit from a low angle, making the epic scenes of creation and destruction pop with detailed, shadowy relief. The circular stone doorway at the far end is mostly in shadow, but its metallic or polished stone rings catch a sharp, brilliant highlight. The air is still, and deep shadows pool in the corners of the chamber. No characters present.</scene_04_b>\",\n\"scene_05_a\": \"<scene_05_a>A detailed, high-contrast photorealistic shot of the towering stone door. The two glowing rings emit a brilliant golden light, creating sharp rim lighting on the edges of the third, dark ring and casting a soft, radiating glow on the surrounding rock face. The unlit stone of the third ring appears almost black in contrast. The intricate grooves and textures of the door are rendered in tack-sharp detail where the light catches them. No characters are present.</scene_05_a>\",\n\"scene_05_b\": \"<scene_05_b>A hyper-photorealistic, high-contrast view of a vast circular chamber. A soft, ethereal green glow from bioluminescent moss on hanging vines provides the key light, contrasting sharply with the deep, velvety black of the stone columns and the shadowed ceiling. In the center, a brilliant golden light wells up from the chasm beneath the obsidian platform, casting sharp, upward-facing highlights and creating a dramatic silhouette of the platform itself. No characters present.</scene_05_b>\",\n\"cutscene_01_a\": \"<cutscene_01_a>Hyper-photorealistic, high-contrast cinematic cutscene. Jack and Carolina kissing in the center of the ancient chamber. The lighting is dramatic chiaroscuro; a soft green moss-light from above acts as a key light, sculpting their faces, while a warm golden light from below provides a strong rim light, separating them from the dark background. Highlights glint on their skin and hair, while the details of their faces and clothing are tack-sharp. The mood is intimate, intense, and deeply emotional, a moment of warmth in a world of stone and shadow.</cutscene_01_a>\",\n\"scene_05_c\": \"<scene_05_c>Photorealistic, high-contrast view of a stone spiral staircase descending from a polished obsidian platform. Brilliant, volumetric golden mist rises from below, creating glowing light rays that pierce the darkness. The black stone steps and walls are silhouetted against this intense light, their edges sharply defined. The scene is a dramatic and mysterious invitation into a world of pure light and deep shadow. Strictly no main characters.</scene_05_c>\",\n\"scene_06_a\": \"<scene_06_a>A breathtaking, hyper-photorealistic panoramic of the hidden city, defined by extreme contrast. Brilliant light from the cracked stone dome high above streams down in sharp, volumetric rays, illuminating sections of the city with blinding white light. These illuminated areas, showing the tack-sharp details of the white towers, contrast with the deep, inky black shadows of the vast cavern. The glowing golden river is a vibrant, molten ribbon cutting through the darkness. The scale and dynamic range are immense. No people are visible.</scene_06_a>\",\n\"scene_06_b\": \"<scene_06_b>A photorealistic, high-contrast view of the central plaza. The scene is lit from two sources: a soft, ethereal green moss-light from above and the brilliant, vibrant glow of the golden river below. This creates complex, competing shadows on the dark flagstones. The black obsidian altar in the center is a point of deep black, its polished surface reflecting the golden and green lights as sharp, specular highlights. The atmosphere is climactic and sacred. No characters are present.</scene_06_b>\",\n\"character_01_a\": \"<character_01_a>A hyper-photorealistic character portrait of Carolina, early 30s, under dramatic high-contrast lighting. A strong key light highlights the intelligent focus in her green eyes and the determined set of her jaw, while the other side of her face falls into soft shadow. Sharp rim lighting defines her silhouette and the texture of her two braided, dark blonde hair. Tack-sharp details are visible in the weave of her clay-colored leather jacket for travel, the grain of her leather satchel, and the subtle sheen of her silver pendant. On a plain, very dark background.</character_01_a>\",\n\"character_02_a\": \"<character_02_a>Jack, a charming treasure hunter in his mid-30s. Photorealistic style. He has a fit, muscular build and fair skin. His slightly wavy, dark blonde hair is casually styled. His blue-green eyes hold a spark of recklessness. He wears a worn brown leather jacket over a gray T-shirt, with dark cargo pants and hiking boots. A leather wrist cuff is visible. A charming, confident smile plays on his lips, though there's a hint of weariness in his eyes. On a plain dark background.</character_02_a>\",\n\"character_03_a\": \"<character_03_a>A hyper-photorealistic character portrait of Amaia, around 40, captured with dramatic, high-contrast portrait lighting. The light emphasizes the deep wisdom in her dark eyes and the warm, knowing smile on her lips. Strong shadows define her sturdy, confident posture. The intricate, colorful patterns of her traditional poncho are rendered in tack-sharp detail, contrasting with the simple fabric of her trekking clothes. The single, thick black braid has a healthy sheen, with individual hairs catching the light. On a plain, very dark background.</character_03_a>\"\n}"
+    },
+    "class_type": "JjkText",
+    "_meta": {
+      "title": "Echoes_of_Peru.json"
+    }
+  }
+}

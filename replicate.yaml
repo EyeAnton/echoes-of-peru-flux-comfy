@@ -1,0 +1,4 @@
+﻿name: echoes-of-peru-flux-comfy
+runtime: python3.11
+predict: ["python3", "predictor.py"]
+gpu: true
